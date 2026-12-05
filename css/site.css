@@ -179,3 +179,5 @@ footer{border-top:0}
 .top .nav{grid-column:1/-1;grid-row:2;margin-left:0}
 .lang{grid-row:1;grid-column:2}
 }
+.skills{display:grid;gap:28px}
+.skills h4{font-size:15px;font-weight:700;color:var(--soft);margin:0 0 10px}
