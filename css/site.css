@@ -192,3 +192,25 @@ footer{border-top:0}
 .works li{grid-template-columns:minmax(0,1.3fr) minmax(0,2fr) 9em}
 .works .tag{justify-self:end}
 @media(max-width:960px){.works li{grid-template-columns:minmax(0,1fr)}.works .tag{justify-self:start}}
+
+/* hero illustration: ball set on a kicking tee */
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:40px}
+.teeup{width:clamp(150px,17vw,230px);height:auto;margin-bottom:4px}
+@media(max-width:760px){
+.hero-grid{grid-template-columns:minmax(0,1fr) 92px;align-items:end;gap:16px}
+.teeup{width:92px}
+}
+.hero h1{font-size:clamp(28px,3.9vw,52px)}
+@media(max-width:760px){
+.hero-grid{grid-template-columns:minmax(0,1fr);gap:28px}
+.teeup{width:104px}
+.hero h1{font-size:clamp(19px,5.6vw,26px)}
+}
+@media(max-width:760px){
+.hero-grid{grid-template-columns:minmax(0,1fr) 118px;grid-template-areas:"h h" "f i";gap:28px 12px;align-items:end}
+.hero-text{display:contents}
+.hero h1{grid-area:h}
+.hero .flow{grid-area:f;margin-top:0;flex-direction:column;align-items:flex-start;gap:6px}
+.hero .flow i{display:none}
+.teeup{grid-area:i;width:118px;justify-self:end}
+}
