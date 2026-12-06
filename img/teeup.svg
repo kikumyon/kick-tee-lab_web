@@ -1,14 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 280" role="img" aria-label="キックティーに立てたアメリカンフットボール">
-  <g transform="rotate(-16 120 206)" fill="none" stroke="#17181a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M120 30 C182 58 182 178 120 206 C58 178 58 58 120 30 Z" fill="#fff"/>
-    <path d="M86 66 Q120 78 154 66"/>
-    <path d="M86 170 Q120 158 154 170"/>
-    <path d="M128 92 Q132 118 128 144"/>
-    <path d="M120 98 H136 M121 109 H138 M121 120 H138 M121 131 H138 M120 142 H136" stroke-width="3.5"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 300" role="img" aria-label="キックティーに立てたボール">
+  <g class="ball" fill="none" stroke="#17181a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="120" cy="122" rx="52" ry="84"/>
+    <path d="M78 76 Q120 64 162 76"/>
+    <path d="M78 168 Q120 180 162 168"/>
+    <path d="M120 92 V152"/>
+    <path d="M110 102 H130 M110 114 H130 M110 126 H130 M110 138 H130"/>
   </g>
-  <g fill="#55c0cf">
+  <g class="tee" fill="#55c0cf">
     <path d="M86 198 L154 198 L170 252 L70 252 Z"/>
     <rect x="52" y="252" width="136" height="10" rx="2"/>
   </g>
-  <path d="M24 262 H216" stroke="#17181a" stroke-width="2" stroke-linecap="round"/>
+  <path d="M20 262 H220" stroke="#17181a" stroke-width="2" stroke-linecap="round"/>
 </svg>
