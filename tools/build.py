@@ -3,6 +3,7 @@
 # 日本語5ページと英語5ページ (en/) の HTML を作り直します。CSS と画像は css/ と img/ をそのまま使います。
 import pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+CHANGED = set()  # 中身が変わったページの URL（sitemap.xml の更新日に使う）
 FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSf2J43mxwqOUVu7-oNZ2ZGml4YvqPDyFlA1a7n66mblHvHuCA/viewform'
 NAV = {
     'ja': [('services.html', 'サービス'), ('works.html', '取り組み事例'), ('about.html', 'プロフィール'), ('contact.html', 'お問い合わせ')],
@@ -43,8 +44,9 @@ def page(lang, fname, title, desc, main):
 <meta property="og:image" content="https://www.kick-tee-lab.com/img/ogp.png">
 <meta property="og:locale" content="{'ja_JP' if lang == 'ja' else 'en_US'}">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="{pre}img/favicon.png?v=2" type="image/png">
-<link rel="apple-touch-icon" href="{pre}img/favicon.png?v=2">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="{pre}img/favicon-192.png?v=3" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="{pre}img/apple-touch-icon.png?v=3">
 {ld}<link rel="alternate" hreflang="ja" href="https://www.kick-tee-lab.com/{tail}">
 <link rel="alternate" hreflang="en" href="https://www.kick-tee-lab.com/en/{tail}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -71,7 +73,10 @@ def page(lang, fname, title, desc, main):
 </body>
 </html>
 '''
-    (out / fname).write_text(html, encoding='utf-8')
+    path = out / fname
+    if not path.exists() or path.read_text(encoding='utf-8') != html:
+        CHANGED.add(url)
+    path.write_text(html, encoding='utf-8')
 
 
 TITLES = {
@@ -159,10 +164,10 @@ page(L, 'index.html', 'ホーム', 'KICK-TEE LAB（キックティーラボ）�
 
 <div class="wrap">
 <section class="row">
-  <h2>よくあるご状況</h2>
+  <h2>よくあるお悩み</h2>
   <div class="issue">
     <div>
-      <h4>いま、よくあるご状況</h4>
+      <h4>こんなこと、ありませんか</h4>
       <ul>
         <li>資料をつくる人が、社内にいない</li>
         <li>サイトを直したいが、誰も触れない</li>
@@ -309,19 +314,19 @@ page(L, 'about.html', 'プロフィール', '菊地康介（きくち こうす�
   <h2>屋号の由来</h2>
   <div class="body">
     <p>KICK-TEE LAB（キックティーラボ）の名前は、キックティーから来ています。キックティーは、アメリカンフットボールのキックオフでボールを支え、蹴り出しやすくする道具です。</p>
-    <p>名付け親は山田晋三 氏。周りを支えて押し上げる菊地の仕事のしかたを「TEE-UP」と表現したことから、この屋号になりました。</p>
-    <p>創業当時はスポーツをメインにしていましたが、その後、さまざまな領域にチャレンジすることにしました。</p>
+    <p>名付け親は山田晋三 氏。周りを支えて押し上げる菊地の仕事のしかたを<span style="white-space:nowrap">「TEE-UP」</span>と表現したことから、この屋号になりました。</p>
+    <p>スポーツの現場から始まり、いまは分野を問わず支援しています。</p>
   </div>
 </section>
 
 <section class="row">
   <h2>現在</h2>
   <ul class="cv">
-    <li><time>2026.10 –</time><div><b>筑波大学大学院 人間総合科学学術院 人間総合科学研究群<br>スポーツ・オリンピック学学位プログラム（TIAS2.0）修士課程</b><p>英語で行われるプログラム。2028年9月修了予定。</p></div></li>
-    <li><time>2026.12 –</time><div><b>筑波大学 体育系 リサーチ・アシスタント</b><p>科研費プロジェクト「米国NCAAにおける日本人留学生アスリートの競技的・学業的・社会文化的適応過程」の研究補助。</p></div></li>
-    <li><time>2026.11 –</time><div><b>筑波大学 体育スポーツ局 大学院生アシスタント</b><p>米国大学スポーツ（NCAA）の調査と筑波大学への応用の検討、スポーツ教育プログラムの開発。</p></div></li>
-    <li><time>2026 秋</time><div><b>授業「スポーツが変われば、大学が変わる」ティーチング・アシスタント</b><p>筑波大学 体育スポーツ局のティーチング・アシスタントとして、学部授業の運営を補助。</p></div></li>
     <li><time>2025.01 –</time><div><b>公益社団法人日本アメリカンフットボール協会（JAFA）</b><p>強化育成・指導者育成・国際事業の企画、戦略設計、実行。資料の制作と構成設計、日本スポーツ振興センター（JSC）関連の入札書類の作成と報告書の執筆も担当。</p></div></li>
+    <li><time>2026.10 –</time><div><b>筑波大学大学院 人間総合科学学術院 人間総合科学研究群<br>スポーツ・オリンピック学学位プログラム（TIAS2.0）修士課程</b><p>英語で行われるプログラム。2028年9月修了予定。</p></div></li>
+    <li><time>2026 秋</time><div><b>授業「スポーツが変われば、大学が変わる」ティーチング・アシスタント</b><p>筑波大学 体育スポーツ局のティーチング・アシスタントとして、学部授業の運営を補助。</p></div></li>
+    <li><time>2026.11 –</time><div><b>筑波大学 体育スポーツ局 大学院生アシスタント</b><p>米国大学スポーツ（NCAA）の調査と筑波大学への応用の検討、スポーツ教育プログラムの開発。</p></div></li>
+    <li><time>2026.12 –</time><div><b>筑波大学 体育系 リサーチ・アシスタント</b><p>科研費プロジェクト「米国NCAAにおける日本人留学生アスリートの競技的・学業的・社会文化的適応過程」の研究補助。</p></div></li>
   </ul>
 </section>
 
@@ -407,10 +412,10 @@ page(L, 'index.html', 'Home', 'KICK-TEE LAB, run by Kosuke Kikuchi (菊地康介
 
 <div class="wrap">
 <section class="row">
-  <h2>Common situations</h2>
+  <h2>Common challenges</h2>
   <div class="issue">
     <div>
-      <h4>What I often hear</h4>
+      <h4>Sound familiar?</h4>
       <ul>
         <li>No one in-house can make the documents</li>
         <li>The website needs fixing, but no one can touch it</li>
@@ -557,19 +562,19 @@ page(L, 'about.html', 'Profile', 'Profile of Kosuke Kikuchi (菊地康介), foun
   <h2>About the name</h2>
   <div class="body">
     <p>A kicking tee is the stand that holds the ball at kickoff in American football, making it easier to kick.</p>
-    <p>The name was given by Shinzo Yamada, who described Kikuchi’s way of working, supporting and lifting the people around him, as a “TEE-UP”.</p>
-    <p>KICK-TEE LAB started with a focus on sports, and has since chosen to take on work in a range of other fields.</p>
+    <p>The name was given by Shinzo Yamada, who described Kikuchi’s way of working, supporting and lifting the people around him, as a <span style="white-space:nowrap">“TEE-UP”</span>.</p>
+    <p>It started in sports, and now supports work in any field.</p>
   </div>
 </section>
 
 <section class="row">
   <h2>Current</h2>
   <ul class="cv">
-    <li><time>2026.10 –</time><div><b>Master’s Program in Sport and Olympic Studies (TIAS2.0), Graduate School of Comprehensive Human Sciences, University of Tsukuba</b><p>Taught in English. Expected completion: September 2028.</p></div></li>
-    <li><time>2026.12 –</time><div><b>Research Assistant, Institute of Health and Sport Sciences, University of Tsukuba</b><p>Supports a JSPS KAKENHI project on the athletic, academic and sociocultural adaptation of Japanese student-athletes in the US NCAA.</p></div></li>
-    <li><time>2026.11 –</time><div><b>Graduate Assistant, Athletic Department, University of Tsukuba</b><p>Research on US college sports (NCAA) and its application at the University of Tsukuba; development of sport education programs.</p></div></li>
-    <li><time>Fall 2026</time><div><b>Teaching Assistant, undergraduate course “When Sport Changes, the University Changes”</b><p>Supports the running of the course as a teaching assistant for the University of Tsukuba Athletic Department.</p></div></li>
     <li><time>2025.01 –</time><div><b>Japan American Football Association (JAFA)</b><p>Planning, strategy and execution for high-performance development, coach education and international programs. Also creates and structures presentation materials, and has prepared bid documents and written reports for Japan Sport Council (JSC) projects.</p></div></li>
+    <li><time>2026.10 –</time><div><b>Master’s Program in Sport and Olympic Studies (TIAS2.0), Graduate School of Comprehensive Human Sciences, University of Tsukuba</b><p>Taught in English. Expected completion: September 2028.</p></div></li>
+    <li><time>Fall 2026</time><div><b>Teaching Assistant, undergraduate course “When Sport Changes, the University Changes”</b><p>Supports the running of the course as a teaching assistant for the University of Tsukuba Athletic Department.</p></div></li>
+    <li><time>2026.11 –</time><div><b>Graduate Assistant, Athletic Department, University of Tsukuba</b><p>Research on US college sports (NCAA) and its application at the University of Tsukuba; development of sport education programs.</p></div></li>
+    <li><time>2026.12 –</time><div><b>Research Assistant, Institute of Health and Sport Sciences, University of Tsukuba</b><p>Supports a JSPS KAKENHI project on the athletic, academic and sociocultural adaptation of Japanese student-athletes in the US NCAA.</p></div></li>
   </ul>
 </section>
 
@@ -643,3 +648,62 @@ page(L, 'contact.html', 'Contact', 'Contact KICK-TEE LAB. The first 30-minute on
 </section>
 </div>''')
 print('ok')
+
+
+# ---- 404 ページ（GitHub Pages はどの階層でもこの 1 枚を出すので、パスはすべて / から書く）----
+NOTFOUND = """<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ページが見つかりません | KICK-TEE LAB</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/img/favicon-192.png?v=3" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="/"><img src="/img/logo.png" alt="KICK-TEE LAB" width="1036" height="132"></a>
+    <nav class="nav" aria-label="メニュー">
+      NAVLINKS
+    </nav>
+    <p class="lang" aria-label="Language"><span aria-current="true">JA</span><a href="/en/" hreflang="en" lang="en">EN</a></p>
+  </div>
+</header>
+<main>
+<div class="wrap">
+<section class="phead">
+  <h1>ページが見つかりません</h1>
+  <p>お探しのページは、移動したか削除された可能性があります。</p>
+  <p lang="en">The page you are looking for could not be found.</p>
+  <p style="margin-top:32px"><a class="btn" href="/">トップへ戻る <span aria-hidden="true">→</span></a></p>
+</section>
+</div>
+</main>
+<footer>
+  <div class="wrap"><span>© 2026 KICK-TEE LAB</span><span>代表 菊地康介</span></div>
+</footer>
+</body>
+</html>
+"""
+(ROOT / '404.html').write_text(
+    NOTFOUND.replace('NAVLINKS', '\n      '.join(f'<a href="/{h}">{t}</a>' for h, t in NAV['ja'])),
+    encoding='utf-8')
+
+# ---- sitemap.xml：中身が変わったページだけ、更新日（lastmod）を今日にする ----
+import datetime, re
+sm = ROOT / 'sitemap.xml'
+today = datetime.date.today().isoformat()
+xml = sm.read_text(encoding='utf-8')
+for loc in sorted(CHANGED):
+    xml, n = re.subn(rf'(<loc>{re.escape(loc)}</loc>\s*<lastmod>)[^<]*(</lastmod>)', rf'\g<1>{today}\g<2>', xml)
+    if n == 0:
+        print('sitemap.xml にない URL:', loc)
+sm.write_text(xml, encoding='utf-8')
+print('更新したページ:', len(CHANGED))
