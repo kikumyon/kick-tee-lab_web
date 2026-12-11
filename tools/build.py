@@ -461,7 +461,7 @@ page(L, 'index.html', 'Home', 'KICK-TEE LAB, run by Kosuke Kikuchi (菊地康介
     <figure><img src="IMG/kikuchi.jpg" alt="Kosuke Kikuchi" width="600" height="392"></figure>
     <div>
       <p class="name">Kosuke Kikuchi<small>菊地 康介</small></p>
-      <p class="role">Founder of KICK-TEE LAB. While researching university sports and sport governance at the University of Tsukuba graduate school, works there as a research assistant (Institute of Health and Sport Sciences) and as a graduate assistant and teaching assistant (Athletic Department).</p>
+      <p class="role">Founder of KICK-TEE LAB. While researching university sports and sport governance at the University of Tsukuba graduate school, works there as a research assistant (Institute of Health and Sport Sciences) and as a graduate assistant and teaching assistant (Bureau of Physical Education and Sports).</p>
       <a class="more" href="about.html">Profile</a>
     </div>
   </div>
@@ -572,8 +572,8 @@ page(L, 'about.html', 'Profile', 'Profile of Kosuke Kikuchi (菊地康介), foun
   <ul class="cv">
     <li><time>2025.01 –</time><div><b>Japan American Football Association (JAFA)</b><p>Planning, strategy and execution for high-performance development, coach education and international programs. Also creates and structures presentation materials, and has prepared bid documents and written reports for Japan Sport Council (JSC) projects.</p></div></li>
     <li><time>2026.10 –</time><div><b>Master’s Program in Sport and Olympic Studies (TIAS2.0), Graduate School of Comprehensive Human Sciences, University of Tsukuba</b><p>Taught in English. Expected completion: September 2028.</p></div></li>
-    <li><time>Fall 2026</time><div><b>Teaching Assistant, undergraduate course “When Sport Changes, the University Changes”</b><p>Supports the running of the course as a teaching assistant for the University of Tsukuba Athletic Department.</p></div></li>
-    <li><time>2026.11 –</time><div><b>Graduate Assistant, Athletic Department, University of Tsukuba</b><p>Research on US college sports (NCAA) and its application at the University of Tsukuba; development of sport education programs.</p></div></li>
+    <li><time>Fall 2026</time><div><b>Teaching Assistant, undergraduate course “When Sport Changes, the University Changes”</b><p>Supports the running of the course as a teaching assistant for the University of Tsukuba Bureau of Physical Education and Sports.</p></div></li>
+    <li><time>2026.11 –</time><div><b>Graduate Assistant, Bureau of Physical Education and Sports, University of Tsukuba</b><p>Research on US college sports (NCAA) and its application at the University of Tsukuba; development of sport education programs.</p></div></li>
     <li><time>2026.12 –</time><div><b>Research Assistant, Institute of Health and Sport Sciences, University of Tsukuba</b><p>Supports a JSPS KAKENHI project on the athletic, academic and sociocultural adaptation of Japanese student-athletes in the US NCAA.</p></div></li>
   </ul>
 </section>
@@ -596,7 +596,7 @@ page(L, 'about.html', 'Profile', 'Profile of Kosuke Kikuchi (菊地康介), foun
         <li>Identified issues through a survey of 43 players and coaches, and moved team communication to Microsoft Teams</li>
         <li>Proposed Starlink as the connection for sharing game video; tested its effect and cost in a trial, then moved it into regular use</li>
       </ul></div></li>
-    <li><time>2023.08 – 2024.09</time><div><b>“TSUKUBA LIVE!”, Athletic Department, University of Tsukuba</b>
+    <li><time>2023.08 – 2024.09</time><div><b>“TSUKUBA LIVE!”, Bureau of Physical Education and Sports, University of Tsukuba</b>
       <ul>
         <li>Japan’s first university-hosted home game program: planning, operations and PR for 9 games across 7 sports, and ticket sales analysis</li>
         <li>2 of the 9 games were international games commissioned by the Japan Sports Agency</li>
