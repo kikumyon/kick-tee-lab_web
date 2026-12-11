@@ -404,7 +404,7 @@ page(L, 'contact.html', 'お問い合わせ', 'KICK-TEE LABへのお問い合わ
 L = 'en'
 page(L, 'index.html', 'Home', 'KICK-TEE LAB, run by Kosuke Kikuchi (菊地康介), takes on decks, websites and video, workflow automation, and hands-on support with generative AI.', f'''<section class="hero">
   <div class="wrap hero-grid">
-    <div class="hero-text"><h1>I TEE-UP you.</h1>
+    <div class="hero-text"><h1>I TEE-UP YOU.</h1>
     <p class="flow"><b>CREATE<small>Make</small></b><i>→</i><b>SYSTEM<small>Systemize</small></b><i>→</i><b>ENABLE<small>Hand over</small></b></p></div>
     <img class="teeup" src="IMG/teeup.svg?v=3" alt="" width="240" height="300">
   </div>
