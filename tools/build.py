@@ -130,14 +130,14 @@ def works(items):
 
 
 W = {
-    'ja': [('スポーツ競技団体の業務支援', '公益社団法人日本アメリカンフットボール協会（JAFA）', '強化育成・指導者育成・国際事業に関わる業務を担当。資料の制作と構成設計、IMGアカデミーへのコーチ派遣のロジスティクス（手配・調整）、日本スポーツ振興センター（JSC）関連の入札書類の作成と報告書の執筆など。', 'CREATE'),
-           ('大学研究室のWebサイト制作', '大学研究室', 'Google Sitesで制作。目的・戦略（HP／SNS／researchmapの役割分担）の仕様書づくりから、ページ構成・掲載内容まで担当。', 'CREATE'),
+    'ja': [('スポーツ競技団体の業務支援', '公益社団法人日本アメリカンフットボール協会（JAFA）', '強化育成・指導者育成・国際事業に関わる業務を担当。資料の構成設計と制作、IMGアカデミーから来日するコーチの受け入れ（手配・調整）、日本スポーツ振興センター（JSC）関連の公募資料の作成、イベントの報告書の執筆など。', 'CREATE'),
+           ('大学研究室のWebサイト制作', '大学研究室', 'Google Sitesで制作。目的・戦略をまとめた仕様書づくりから、ページ構成・掲載内容まで担当。', 'CREATE'),
            ('ランディングページ制作', '個人事業主', '個人事業主向けのランディングページを制作。', 'CREATE'),
            ('スポーツ映像の撮影・編集', 'ラクロス選手', '撮影から、AIを使った構成・編集、納品・公開までの流れを最適化。', 'CREATE'),
            ('メール配信システムの構築と運用', '個人事業主', 'ニュースレターの一斉配信システムをGoogle Apps Scriptで構築。現在はCRMへの拡張を段階的に進め、保守・開発を継続中。', 'SYSTEM'),
            ('生成AI活用の伴走・コーチング', '大学教員', '生成AIを日々の業務で使えるようにする伴走支援とコーチング。', 'ENABLE')],
-    'en': [('Support for a sports federation', 'Japan American Football Association (JAFA)', 'Work across high-performance development, coach education and international programs: creating and structuring presentation materials, logistics for sending coaches to IMG Academy, and bid documents and reports for Japan Sport Council (JSC) projects.', 'CREATE'),
-           ('University lab website', 'University research lab', 'Built on Google Sites. Responsible from the specification of goals and strategy (how the website, social media and researchmap divide their roles) through page structure and content.', 'CREATE'),
+    'en': [('Support for a sports federation', 'Japan American Football Association (JAFA)', 'Work across high-performance development, coach education and international programs: structuring and creating materials, hosting coaches visiting from IMG Academy (arrangements and coordination), application documents for Japan Sport Council (JSC) projects, and event reports.', 'CREATE'),
+           ('University lab website', 'University research lab', 'Built on Google Sites. Responsible from a specification setting out goals and strategy through page structure and content.', 'CREATE'),
            ('Landing page', 'Sole proprietor', 'A landing page for a sole proprietor.', 'CREATE'),
            ('Sports video shooting and editing', 'Lacrosse player', 'Streamlined the whole flow, from shooting through AI-assisted structuring and editing to delivery and publishing.', 'CREATE'),
            ('Email delivery system: build and operation', 'Sole proprietor', 'Built a bulk delivery system for a newsletter with Google Apps Script. Now being extended step by step into a CRM, with maintenance and development ongoing.', 'SYSTEM'),
@@ -169,19 +169,19 @@ page(L, 'index.html', 'ホーム', 'KICK-TEE LAB（キックティーラボ）�
     <div>
       <h4>こんなこと、ありませんか</h4>
       <ul>
-        <li>資料をつくる人が、社内にいない</li>
-        <li>サイトを直したいが、誰も触れない</li>
-        <li>同じ作業を毎月、手で繰り返している</li>
-        <li>ツールを入れたが、使われないまま止まった</li>
+        <li>伝えたい中身はあるのに、伝わる資料にまとまらない</li>
+        <li>サイトを一度つくったきり、更新が止まっている</li>
+        <li>もっと良いやり方があるのに、非効率な作業を繰り返している</li>
+        <li>ツールを入れたが、うまく使いこなせていない</li>
       </ul>
     </div>
     <div class="yes">
       <h4>KICK-TEE LAB による支援</h4>
       <ol>
-        <li>構成の設計から、代わりにつくります</li>
-        <li>手作業を、自動で動く仕組みに変えます</li>
-        <li>使い方をお教えし、自分たちで回せる形に</li>
-        <li>お渡ししたあとも、伴走します</li>
+        <li>構成の設計から、制作・導入まで支援します</li>
+        <li>手作業や非効率な作業を、自動で回る仕組みに整えます</li>
+        <li>ノウハウをお伝えし、自分たちで動かせる形にします</li>
+        <li>お渡ししたあとも、伴走して支援します</li>
       </ol>
     </div>
   </div>
@@ -191,9 +191,9 @@ page(L, 'index.html', 'ホーム', 'KICK-TEE LAB（キックティーラボ）�
   <h2>サービス</h2>
   <div>
     <div class="stages">
-      <div class="stage"><h4>CREATE</h4><p class="ja">つくる</p><p>提案資料、Webサイト・LP、映像、ロゴ・ブランドガイドラインを制作します。</p></div>
+      <div class="stage"><h4>CREATE</h4><p class="ja">つくる</p><p>提案資料・報告書などの各種資料、Webサイト・LP、映像、ロゴ・ブランドガイドラインを制作します。</p></div>
       <div class="stage"><h4>SYSTEM</h4><p class="ja">しくみ化</p><p>GAS・APIによる自動化と、生成AIの業務への組み込みを行います。</p></div>
-      <div class="stage"><h4>ENABLE</h4><p class="ja">内製化</p><p>生成AIのコーチングやツール研修で、組織の中に「つくれる人」を育てます。</p></div>
+      <div class="stage"><h4>ENABLE</h4><p class="ja">内製化</p><p>生成AIや業務ツールの使い方とノウハウをお伝えし、組織の中に「つくれる人」を育てます。</p></div>
     </div>
     <a class="more" href="services.html">サービスの詳細</a>
   </div>
@@ -243,7 +243,7 @@ page(L, 'services.html', 'サービス', 'KICK-TEE LABのサービス。CREATE�
       <div class="stage">
         <h4>CREATE</h4><p class="ja">つくる</p>
         <p>言うべきことは決まっているのに、形にする人がいない。その最後の一工程を引き受けます。</p>
-        <ul><li>提案資料・プレゼン資料</li><li>Webサイト・LP</li><li>映像（撮影・編集）</li><li>ロゴ・ブランドガイドライン</li></ul>
+        <ul><li>提案資料・報告書などの各種資料</li><li>Webサイト・LP</li><li>映像（撮影・編集）</li><li>ロゴ・ブランドガイドライン</li></ul>
       </div>
       <div class="stage">
         <h4>SYSTEM</h4><p class="ja">しくみ化</p>
@@ -253,7 +253,7 @@ page(L, 'services.html', 'サービス', 'KICK-TEE LABのサービス。CREATE�
       <div class="stage">
         <h4>ENABLE</h4><p class="ja">内製化</p>
         <p>使い方と判断の基準をお渡しし、外部がいなくても回る状態をつくります。</p>
-        <ul><li>生成AIのコーチング・ツール研修</li><li>組織の中に「つくれる人」を育てる</li></ul>
+        <ul><li>生成AIや業務ツールの使い方のコーチング・研修</li><li>組織の中に「つくれる人」を育てる</li></ul>
       </div>
     </div>
     <p class="after">納品後の保守や運用のご相談にも対応します。</p>
@@ -266,7 +266,7 @@ page(L, 'services.html', 'サービス', 'KICK-TEE LABのサービス。CREATE�
     <li><b>小規模な組織・チーム</b><span>広報や情報システムの専任担当がいない。制作も事務も、誰かの兼務に積み上がっている。</span></li>
     <li><b>研究室・非営利団体</b><span>発信の必要はあるが、つくれる人が内部にいない。</span></li>
     <li><b>個人事業主・専門職の方</b><span>自分の価値を、まだ言葉と形にできていない。</span></li>
-    <li><b>ツールが定着しない組織</b><span>ツールを入れたものの、使われないまま止まっている。</span></li>
+    <li><b>ツールが定着しない組織</b><span>ツールを入れたものの、うまく使いこなせていない。</span></li>
   </ul>
 </section>
 
@@ -322,7 +322,7 @@ page(L, 'about.html', 'プロフィール', '菊地康介（きくち こうす�
 <section class="row">
   <h2>現在</h2>
   <ul class="cv">
-    <li><time>2025.01 –</time><div><b>公益社団法人日本アメリカンフットボール協会（JAFA）</b><p>強化育成・指導者育成・国際事業の企画、戦略設計、実行。資料の制作と構成設計、日本スポーツ振興センター（JSC）関連の入札書類の作成と報告書の執筆も担当。</p></div></li>
+    <li><time>2025.01 –</time><div><b>公益社団法人日本アメリカンフットボール協会（JAFA）</b><p>強化育成・指導者育成・国際事業の企画、戦略設計、実行。資料の構成設計と制作、日本スポーツ振興センター（JSC）関連の公募資料の作成、イベントの報告書の執筆も担当。</p></div></li>
     <li><time>2026.10 –</time><div><b>筑波大学大学院 人間総合科学学術院 人間総合科学研究群<br>スポーツ・オリンピック学学位プログラム（TIAS2.0）修士課程</b><p>英語で行われるプログラム。2028年9月修了予定。</p></div></li>
     <li><time>2026 秋</time><div><b>授業「スポーツが変われば、大学が変わる」ティーチング・アシスタント</b><p>筑波大学 体育スポーツ局のティーチング・アシスタントとして、学部授業の運営を補助。</p></div></li>
     <li><time>2026.11 –</time><div><b>筑波大学 体育スポーツ局 大学院生アシスタント</b><p>米国大学スポーツ（NCAA）の調査と筑波大学への応用の検討、スポーツ教育プログラムの開発。</p></div></li>
@@ -417,19 +417,19 @@ page(L, 'index.html', 'Home', 'KICK-TEE LAB, run by Kosuke Kikuchi (菊地康介
     <div>
       <h4>Sound familiar?</h4>
       <ul>
-        <li>No one in-house can make the documents</li>
-        <li>The website needs fixing, but no one can touch it</li>
-        <li>The same task is repeated by hand every month</li>
-        <li>A tool was introduced, then never used</li>
+        <li>You know what to say, but it isn’t coming together as clear materials</li>
+        <li>The website was built once, and updates have stopped</li>
+        <li>There’s a better way, but inefficient work keeps being repeated</li>
+        <li>A tool was introduced, but isn’t being used well</li>
       </ul>
     </div>
     <div class="yes">
       <h4>Support from KICK-TEE LAB</h4>
       <ol>
-        <li>I design the structure and build it for you</li>
-        <li>I turn manual work into systems that run on their own</li>
-        <li>I teach you to run it yourselves</li>
-        <li>I keep working alongside you after handover</li>
+        <li>I support you from designing the structure through production and rollout</li>
+        <li>I turn manual, inefficient work into systems that run on their own</li>
+        <li>I pass on the know-how so you can drive it yourselves</li>
+        <li>I keep supporting you after handover</li>
       </ol>
     </div>
   </div>
@@ -439,9 +439,9 @@ page(L, 'index.html', 'Home', 'KICK-TEE LAB, run by Kosuke Kikuchi (菊地康介
   <h2>Services</h2>
   <div>
     <div class="stages">
-      <div class="stage"><h4>CREATE</h4><p class="ja">Make</p><p>Proposal decks, websites and landing pages, video, logos and brand guidelines.</p></div>
+      <div class="stage"><h4>CREATE</h4><p class="ja">Make</p><p>Proposals, reports and other materials, websites and landing pages, video, logos and brand guidelines.</p></div>
       <div class="stage"><h4>SYSTEM</h4><p class="ja">Systemize</p><p>Automation with GAS and APIs, and generative AI built into daily work.</p></div>
-      <div class="stage"><h4>ENABLE</h4><p class="ja">Hand over</p><p>Generative AI coaching and tool training that grow people who can make things inside your organization.</p></div>
+      <div class="stage"><h4>ENABLE</h4><p class="ja">Hand over</p><p>Passing on how to use generative AI and work tools, and the know-how behind them, to grow people who can make things inside your organization.</p></div>
     </div>
     <a class="more" href="services.html">More about services</a>
   </div>
@@ -491,7 +491,7 @@ page(L, 'services.html', 'Services', 'KICK-TEE LAB services: CREATE, SYSTEM and 
       <div class="stage">
         <h4>CREATE</h4><p class="ja">Make</p>
         <p>You know what needs to be said, but no one can give it shape. I take on that last step.</p>
-        <ul><li>Proposal and presentation decks</li><li>Websites and landing pages</li><li>Video (shooting and editing)</li><li>Logos and brand guidelines</li></ul>
+        <ul><li>Proposals, reports and other materials</li><li>Websites and landing pages</li><li>Video (shooting and editing)</li><li>Logos and brand guidelines</li></ul>
       </div>
       <div class="stage">
         <h4>SYSTEM</h4><p class="ja">Systemize</p>
@@ -501,7 +501,7 @@ page(L, 'services.html', 'Services', 'KICK-TEE LAB services: CREATE, SYSTEM and 
       <div class="stage">
         <h4>ENABLE</h4><p class="ja">Hand over</p>
         <p>I hand over how to use it and how to decide, so things keep running without outside help.</p>
-        <ul><li>Generative AI coaching and tool training</li><li>Growing people who can make things in-house</li></ul>
+        <ul><li>Coaching and training on generative AI and work tools</li><li>Growing people who can make things in-house</li></ul>
       </div>
     </div>
     <p class="after">Maintenance and operation after delivery can also be discussed.</p>
@@ -514,7 +514,7 @@ page(L, 'services.html', 'Services', 'KICK-TEE LAB services: CREATE, SYSTEM and 
     <li><b>Small organizations and teams</b><span>No dedicated PR or IT person. Production and admin pile up on top of someone’s main job.</span></li>
     <li><b>Research labs and non-profits</b><span>You need to communicate, but no one inside can make things.</span></li>
     <li><b>Sole proprietors and professionals</b><span>Your value is not yet in words and form.</span></li>
-    <li><b>Organizations where tools don’t stick</b><span>A tool was introduced, then stopped being used.</span></li>
+    <li><b>Organizations where tools don’t stick</b><span>A tool was introduced, but isn’t being used well.</span></li>
   </ul>
 </section>
 
@@ -570,7 +570,7 @@ page(L, 'about.html', 'Profile', 'Profile of Kosuke Kikuchi (菊地康介), foun
 <section class="row">
   <h2>Current</h2>
   <ul class="cv">
-    <li><time>2025.01 –</time><div><b>Japan American Football Association (JAFA)</b><p>Planning, strategy and execution for high-performance development, coach education and international programs. Also creates and structures presentation materials, and has prepared bid documents and written reports for Japan Sport Council (JSC) projects.</p></div></li>
+    <li><time>2025.01 –</time><div><b>Japan American Football Association (JAFA)</b><p>Planning, strategy and execution for high-performance development, coach education and international programs. Also structures and creates materials, prepares application documents for Japan Sport Council (JSC) projects, and writes event reports.</p></div></li>
     <li><time>2026.10 –</time><div><b>Master’s Program in Sport and Olympic Studies (TIAS2.0), Graduate School of Comprehensive Human Sciences, University of Tsukuba</b><p>Taught in English. Expected completion: September 2028.</p></div></li>
     <li><time>Fall 2026</time><div><b>Teaching Assistant, undergraduate course “When Sport Changes, the University Changes”</b><p>Supports the running of the course as a teaching assistant for the University of Tsukuba Bureau of Physical Education and Sports.</p></div></li>
     <li><time>2026.11 –</time><div><b>Graduate Assistant, Bureau of Physical Education and Sports, University of Tsukuba</b><p>Research on US college sports (NCAA) and its application at the University of Tsukuba; development of sport education programs.</p></div></li>

@@ -214,3 +214,6 @@ footer{border-top:0}
 .hero .flow i{display:none}
 .teeup{grid-area:i;width:118px;justify-self:end}
 }
+
+/* 日本語の改行を文節で区切り、行末に1〜2文字だけ残らないようにする */
+html:lang(ja) .issue li,html:lang(ja) .stage p,html:lang(ja) .works li p{word-break:auto-phrase;text-wrap:pretty}
