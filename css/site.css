@@ -227,7 +227,6 @@ html:lang(ja) .issue li,html:lang(ja) .stage p,html:lang(ja) .works li p{word-br
 .cform select{min-height:55px}
 .cform textarea{min-height:12em;resize:vertical;display:block}
 .cform input:focus-visible,.cform select:focus-visible,.cform textarea:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
-.cform .trap{position:absolute;left:-9999px}
 .cform .small{margin:0}
 .cform .btn{border:0;font-family:inherit;cursor:pointer;justify-self:start}
 .cform .btn:disabled{opacity:.6;cursor:default}

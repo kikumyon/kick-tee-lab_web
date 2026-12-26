@@ -1,9 +1,17 @@
 # KICK-TEE LAB のページを作るプログラム
 # 使い方: リポジトリの一番上で  python3 tools/build.py
 # 日本語5ページと英語5ページ (en/) の HTML を作り直します。CSS と画像は css/ と img/ をそのまま使います。
+import hashlib
 import os
 import pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+
+
+def ver(path):
+    """CSS や JS の中身から作る番号。中身が変わると番号も変わり、ブラウザに残った古いファイルが使われない"""
+    return hashlib.sha256((ROOT / path).read_bytes()).hexdigest()[:8]
+
+
 CHANGED = set()  # 中身が変わったページの URL（sitemap.xml の更新日に使う）
 FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSf2J43mxwqOUVu7-oNZ2ZGml4YvqPDyFlA1a7n66mblHvHuCA/viewform'
 # お問い合わせフォームの受け取り先（tools/contact-form.gs を公開した URL）。空の間は Google フォームへのボタンを出す
@@ -55,7 +63,7 @@ def page(lang, fname, title, desc, main):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{pre}css/site.css">
+<link rel="stylesheet" href="{pre}css/site.css?v={ver('css/site.css')}">
 </head>
 <body>
 <header class="top">
@@ -141,14 +149,14 @@ def contact_form(lang):
       <div><label for="f-email">{c['email']}{req}</label><input id="f-email" name="email" type="email" autocomplete="email" maxlength="254" required></div>
       <div><label for="f-type">{c['type']}{opt}</label><select id="f-type" name="type"><option value="">{c['pick']}</option>{options}</select></div>
       <div><label for="f-message">{c['message']}{req}</label><textarea id="f-message" name="message" maxlength="5000" required></textarea></div>
-      <div class="trap" aria-hidden="true"><label for="f-website">Website</label><input id="f-website" name="website" tabindex="-1" autocomplete="off"></div>
+      <div class="trap" style="position:absolute;left:-9999px" aria-hidden="true"><label for="f-website">Website</label><input id="f-website" name="website" tabindex="-1" autocomplete="off"></div>
       <p class="small">{c['note']}</p>
       <noscript><p class="small">{c['nojs'].format(FORM)}</p></noscript>
       <div class="notice" id="contact-error" role="alert" tabindex="-1" hidden><p>{c['ng'].format(FORM)}</p></div>
       <button class="btn dark" type="submit">{c['send']} <span aria-hidden="true">→</span></button>
     </form>
     <div class="notice" id="contact-done" role="status" tabindex="-1" hidden><h3>{c['ok_h']}</h3><p>{c['ok']}</p></div>
-    <script src="/js/contact.js?v=1" defer></script>'''
+    <script src="/js/contact.js?v={ver('js/contact.js')}" defer></script>'''
 
 
 def steps(lang):
@@ -738,7 +746,7 @@ NOTFOUND = """<!DOCTYPE html>
 </html>
 """
 (ROOT / '404.html').write_text(
-    NOTFOUND.replace('NAVLINKS', '\n      '.join(f'<a href="/{h}">{t}</a>' for h, t in NAV['ja'])),
+    NOTFOUND.replace('/css/site.css', f"/css/site.css?v={ver('css/site.css')}").replace('NAVLINKS', '\n      '.join(f'<a href="/{h}">{t}</a>' for h, t in NAV['ja'])),
     encoding='utf-8')
 
 # ---- sitemap.xml：中身が変わったページだけ、更新日（lastmod）を今日にする ----
