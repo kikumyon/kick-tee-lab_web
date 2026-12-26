@@ -7,7 +7,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 CHANGED = set()  # 中身が変わったページの URL（sitemap.xml の更新日に使う）
 FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSf2J43mxwqOUVu7-oNZ2ZGml4YvqPDyFlA1a7n66mblHvHuCA/viewform'
 # お問い合わせフォームの受け取り先（tools/contact-form.gs を公開した URL）。空の間は Google フォームへのボタンを出す
-CONTACT_API = os.environ.get('KTL_CONTACT_API', '')
+CONTACT_API = os.environ.get('KTL_CONTACT_API', 'https://script.google.com/macros/s/AKfycbzqMHWXfbN2uYHyt51yscm-9I5r2JTjiiO8-AjSUHtbUhwI1am40LvzllsnVbMMmUAVWA/exec')
 NAV = {
     'ja': [('services.html', 'サービス'), ('works.html', '取り組み事例'), ('about.html', 'プロフィール'), ('contact.html', 'お問い合わせ')],
     'en': [('services.html', 'Services'), ('works.html', 'Case studies'), ('about.html', 'Profile'), ('contact.html', 'Contact')],
