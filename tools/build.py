@@ -247,7 +247,7 @@ page(L, 'index.html', 'ホーム', 'KICK-TEE LAB（キックティーラボ）�
   <div>
     <div class="stages">
       <div class="stage"><h4>CREATE</h4><p class="ja">つくる</p><p>提案資料・報告書などの各種資料、Webサイト・LP、映像、ロゴ・ブランドガイドラインを制作します。</p></div>
-      <div class="stage"><h4>SYSTEM</h4><p class="ja">しくみ化</p><p>GAS・APIによる自動化と、生成AIの業務への組み込みを行います。</p></div>
+      <div class="stage"><h4>SYSTEM</h4><p class="ja">しくみ化</p><p>普段お使いのGoogleのツールなどをつないで作業を自動化し、生成AIも日々の業務に組み込みます。</p></div>
       <div class="stage"><h4>ENABLE</h4><p class="ja">内製化</p><p>生成AIや業務ツールの使い方とノウハウをお伝えし、組織の中に「つくれる人」を育てます。</p></div>
     </div>
     <a class="more" href="services.html">サービスの詳細</a>
@@ -303,7 +303,7 @@ page(L, 'services.html', 'サービス', 'KICK-TEE LABのサービス。CREATE�
       <div class="stage">
         <h4>SYSTEM</h4><p class="ja">しくみ化</p>
         <p>大がかりなシステムは導入しません。いまお使いのツールと生成AIをつなぎ、いまの体制のまま回るようにします。</p>
-        <ul><li>GAS・APIによる業務の自動化</li><li>生成AIを日々の業務に組み込む</li><li>業務フローの可視化・文書化</li></ul>
+        <ul><li>Googleのツールなどをつないだ業務の自動化</li><li>生成AIを日々の業務に組み込む</li><li>業務フローの可視化・文書化</li></ul>
       </div>
       <div class="stage">
         <h4>ENABLE</h4><p class="ja">内製化</p>
@@ -442,15 +442,15 @@ page(L, 'contact.html', 'お問い合わせ', 'KICK-TEE LABへのお問い合わ
 </section>
 
 <section class="row">
-  <h2>ご相談の流れ</h2>
-  <div>{steps(L)}</div>
-</section>
-
-<section class="row">
-  <h2>窓口</h2>
+  <h2>お問い合わせフォーム</h2>
   <div>
     {contact_form(L)}
   </div>
+</section>
+
+<section class="row">
+  <h2>ご相談の流れ</h2>
+  <div>{steps(L)}</div>
 </section>
 </div>''')
 
@@ -494,7 +494,7 @@ page(L, 'index.html', 'Home', 'KICK-TEE LAB, run by Kosuke Kikuchi (菊地康介
   <div>
     <div class="stages">
       <div class="stage"><h4>CREATE</h4><p class="ja">Make</p><p>Proposals, reports and other materials, websites and landing pages, video, logos and brand guidelines.</p></div>
-      <div class="stage"><h4>SYSTEM</h4><p class="ja">Systemize</p><p>Automation with GAS and APIs, and generative AI built into daily work.</p></div>
+      <div class="stage"><h4>SYSTEM</h4><p class="ja">Systemize</p><p>I automate work by connecting Google tools and others you already use, and build generative AI into daily work.</p></div>
       <div class="stage"><h4>ENABLE</h4><p class="ja">Hand over</p><p>Passing on how to use generative AI and work tools, and the know-how behind them, to grow people who can make things inside your organization.</p></div>
     </div>
     <a class="more" href="services.html">More about services</a>
@@ -550,7 +550,7 @@ page(L, 'services.html', 'Services', 'KICK-TEE LAB services: CREATE, SYSTEM and 
       <div class="stage">
         <h4>SYSTEM</h4><p class="ja">Systemize</p>
         <p>No large system rollouts. I connect the tools you already use with generative AI, so things run with the team you have.</p>
-        <ul><li>Automation with GAS and APIs</li><li>Generative AI built into daily work</li><li>Mapping and documenting workflows</li></ul>
+        <ul><li>Automation that connects Google and other tools</li><li>Generative AI built into daily work</li><li>Mapping and documenting workflows</li></ul>
       </div>
       <div class="stage">
         <h4>ENABLE</h4><p class="ja">Hand over</p>
@@ -689,15 +689,15 @@ page(L, 'contact.html', 'Contact', 'Contact KICK-TEE LAB. The first 30-minute on
 </section>
 
 <section class="row">
-  <h2>How it works</h2>
-  <div>{steps(L)}</div>
-</section>
-
-<section class="row">
-  <h2>Get in touch</h2>
+  <h2>Contact form</h2>
   <div>
     {contact_form(L)}
   </div>
+</section>
+
+<section class="row">
+  <h2>How it works</h2>
+  <div>{steps(L)}</div>
 </section>
 </div>''')
 print('ok')
