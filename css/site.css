@@ -235,3 +235,4 @@ html:lang(ja) .issue li,html:lang(ja) .stage p,html:lang(ja) .works li p{word-br
 .notice h3{margin:0 0 .4em}
 .notice p{color:var(--mid);margin:0}
 @media(max-width:480px){.cform .btn{justify-self:stretch}}
+html:lang(ja) main :is(p,li,span){text-wrap:pretty}
