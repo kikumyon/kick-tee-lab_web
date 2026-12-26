@@ -1,10 +1,13 @@
 # KICK-TEE LAB のページを作るプログラム
 # 使い方: リポジトリの一番上で  python3 tools/build.py
 # 日本語5ページと英語5ページ (en/) の HTML を作り直します。CSS と画像は css/ と img/ をそのまま使います。
+import os
 import pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CHANGED = set()  # 中身が変わったページの URL（sitemap.xml の更新日に使う）
 FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSf2J43mxwqOUVu7-oNZ2ZGml4YvqPDyFlA1a7n66mblHvHuCA/viewform'
+# お問い合わせフォームの受け取り先（tools/contact-form.gs を公開した URL）。空の間は Google フォームへのボタンを出す
+CONTACT_API = os.environ.get('KTL_CONTACT_API', 'https://script.google.com/macros/s/AKfycbzqMHWXfbN2uYHyt51yscm-9I5r2JTjiiO8-AjSUHtbUhwI1am40LvzllsnVbMMmUAVWA/exec')
 NAV = {
     'ja': [('services.html', 'サービス'), ('works.html', '取り組み事例'), ('about.html', 'プロフィール'), ('contact.html', 'お問い合わせ')],
     'en': [('services.html', 'Services'), ('works.html', 'Case studies'), ('about.html', 'Profile'), ('contact.html', 'Contact')],
@@ -102,6 +105,50 @@ T = {
                ('After handover', 'Maintenance and operation after delivery can be discussed as needed.')],
         cta_h='Contact', cta='Even if it hasn’t taken shape yet,<br>feel free to get in touch.', cta_btn='Contact'),
 }
+
+
+C = {
+    'ja': dict(name='お名前', org='組織名', email='メールアドレス', type='ご相談の種類', message='ご相談内容', req='必須', opt='任意',
+               pick='選択してください',
+               types=['資料・Webサイト・映像などの制作', '業務の仕組みづくり・自動化', '生成AI・業務ツールの活用や研修', 'その他・まだ決まっていない'],
+               note='いただいた情報は、お問い合わせへの対応のためだけに使います。', send='送信する', sending='送信しています…',
+               ok_h='お問い合わせありがとうございます', ok='内容を受け付けました。確認のうえ、メールでご連絡します。<br>受け付けの確認メールもお送りしています。届かない場合は、迷惑メールのフォルダもご確認ください。',
+               ng='送信できませんでした。時間をおいてもう一度お試しいただくか、<a href="{0}" target="_blank" rel="noopener">Googleフォーム</a>からお送りください。',
+               btn='お問い合わせフォーム', btn_note='Googleフォームが別のタブで開きます',
+               nojs='送信には JavaScript が必要です。使えない場合は<a href="{0}">Googleフォーム</a>からお送りください。'),
+    'en': dict(name='Name', org='Organization', email='Email', type='Type of inquiry', message='Message', req='Required', opt='Optional',
+               pick='Please select',
+               types=['Documents, websites, video and other production', 'Business systems and automation', 'Using generative AI and business tools, or training', 'Other / not decided yet'],
+               note='Your information is used only to respond to your inquiry.', send='Send', sending='Sending…',
+               ok_h='Thank you for getting in touch', ok='Your message has been received. I will read it and reply by email.<br>A confirmation email is also on its way. If it does not arrive, please check your spam folder.',
+               ng='Your message could not be sent. Please try again later, or use the <a href="{0}" target="_blank" rel="noopener">Google Form</a> (in Japanese).',
+               btn='Contact form', btn_note='Opens a Google Form (in Japanese) in a new tab',
+               nojs='Sending requires JavaScript. If it is not available, please use the <a href="{0}">Google Form</a> (in Japanese).'),
+}
+
+
+def contact_form(lang):
+    c = C[lang]
+    if not CONTACT_API:
+        return f'''<a class="btn dark" href="{FORM}" target="_blank" rel="noopener">{c['btn']} <span aria-hidden="true">→</span></a>
+    <p class="small">{c['btn_note']}</p>'''
+    req, opt = f"<small>{c['req']}</small>", f"<small>{c['opt']}</small>"
+    options = ''.join(f'<option>{t}</option>' for t in c['types'])
+    return f'''<form class="cform" id="contact-form" method="post" action="{CONTACT_API}" data-sending="{c['sending']}">
+      <input type="hidden" name="lang" value="{lang}">
+      <div><label for="f-name">{c['name']}{req}</label><input id="f-name" name="name" autocomplete="name" maxlength="100" required></div>
+      <div><label for="f-org">{c['org']}{opt}</label><input id="f-org" name="org" autocomplete="organization" maxlength="200"></div>
+      <div><label for="f-email">{c['email']}{req}</label><input id="f-email" name="email" type="email" autocomplete="email" maxlength="254" required></div>
+      <div><label for="f-type">{c['type']}{opt}</label><select id="f-type" name="type"><option value="">{c['pick']}</option>{options}</select></div>
+      <div><label for="f-message">{c['message']}{req}</label><textarea id="f-message" name="message" maxlength="5000" required></textarea></div>
+      <div class="trap" aria-hidden="true"><label for="f-website">Website</label><input id="f-website" name="website" tabindex="-1" autocomplete="off"></div>
+      <p class="small">{c['note']}</p>
+      <noscript><p class="small">{c['nojs'].format(FORM)}</p></noscript>
+      <div class="notice" id="contact-error" role="alert" tabindex="-1" hidden><p>{c['ng'].format(FORM)}</p></div>
+      <button class="btn dark" type="submit">{c['send']} <span aria-hidden="true">→</span></button>
+    </form>
+    <div class="notice" id="contact-done" role="status" tabindex="-1" hidden><h3>{c['ok_h']}</h3><p>{c['ok']}</p></div>
+    <script src="/js/contact.js?v=1" defer></script>'''
 
 
 def steps(lang):
@@ -394,8 +441,7 @@ page(L, 'contact.html', 'お問い合わせ', 'KICK-TEE LABへのお問い合わ
 <section class="row">
   <h2>窓口</h2>
   <div>
-    <a class="btn dark" href="{FORM}" target="_blank" rel="noopener">お問い合わせフォーム <span aria-hidden="true">→</span></a>
-    <p class="small">Googleフォームが別のタブで開きます</p>
+    {contact_form(L)}
   </div>
 </section>
 </div>''')
@@ -642,8 +688,7 @@ page(L, 'contact.html', 'Contact', 'Contact KICK-TEE LAB. The first 30-minute on
 <section class="row">
   <h2>Get in touch</h2>
   <div>
-    <a class="btn dark" href="{FORM}" target="_blank" rel="noopener">Contact form <span aria-hidden="true">→</span></a>
-    <p class="small">Opens a Google Form (in Japanese) in a new tab</p>
+    {contact_form(L)}
   </div>
 </section>
 </div>''')

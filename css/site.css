@@ -217,3 +217,22 @@ footer{border-top:0}
 
 /* 日本語の改行を文節で区切り、行末に1〜2文字だけ残らないようにする */
 html:lang(ja) .issue li,html:lang(ja) .stage p,html:lang(ja) .works li p{word-break:auto-phrase;text-wrap:pretty}
+
+/* contact form */
+.cform{display:grid;gap:28px;max-width:38em}
+.cform[hidden]{display:none}
+.cform label{display:block;font-weight:700;font-size:17px;margin-bottom:8px}
+.cform label small{font-weight:400;font-size:14px;color:var(--soft);margin-left:10px}
+.cform input,.cform select,.cform textarea{width:100%;font:inherit;font-size:17px;line-height:1.7;color:var(--ink);background:#fff;border:1px solid #8a8f94;border-radius:0;padding:12px 14px}
+.cform select{min-height:55px}
+.cform textarea{min-height:12em;resize:vertical;display:block}
+.cform input:focus-visible,.cform select:focus-visible,.cform textarea:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+.cform .trap{position:absolute;left:-9999px}
+.cform .small{margin:0}
+.cform .btn{border:0;font-family:inherit;cursor:pointer;justify-self:start}
+.cform .btn:disabled{opacity:.6;cursor:default}
+.notice{max-width:38em;padding:28px clamp(20px,3vw,36px);background:var(--tint);border-left:3px solid var(--accent)}
+.notice:focus{outline:none}
+.notice h3{margin:0 0 .4em}
+.notice p{color:var(--mid);margin:0}
+@media(max-width:480px){.cform .btn{justify-self:stretch}}
